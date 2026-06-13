@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Bharat Smart Inventory System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-boxes-packing"></i>
+                <h2>BHARAT <span>KIRANA</span></h2>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <div class="user-details">
+                    <h4 id="userNameDisplay">Admin</h4>
+                    <span id="userRoleDisplay">Admin</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="active">
+                    <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="products.html"><i class="fa-solid fa-store"></i> Products</a>
+                </li>
+                <li>
+                    <a href="#" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            
+            <!-- HEADER -->
+            <header class="main-header">
+                <div class="page-title">
+                    <h1 id="welcomeGreeting">Namaste, Admin!</h1>
+                    <p>Welcome back to Bharat Kirana Smart Inventory dashboard.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="menu-toggle" id="menuToggle" style="display: none;">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="date-badge">
+                        <i class="fa-regular fa-calendar"></i>
+                        <div class="date-time-block">
+                            <span id="currentDate">--</span>
+                            <span id="currentTime">--</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- STATS CARDS -->
+            <div class="stats-grid">
+                <!-- Total Products -->
+                <div class="stat-card card-products">
+                    <div class="stat-info">
+                        <h3>Total Products</h3>
+                        <div class="stat-value" id="statTotalProducts">--</div>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+                </div>
+
+                <!-- Low Stock Products -->
+                <div class="stat-card card-low-stock">
+                    <div class="stat-info">
+                        <h3>Low Stock Items</h3>
+                        <div class="stat-value" id="statLowStock">--</div>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                </div>
+
+                <!-- Total Categories -->
+                <div class="stat-card card-categories">
+                    <div class="stat-info">
+                        <h3>Categories</h3>
+                        <div class="stat-value" id="statCategories">--</div>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-list"></i>
+                    </div>
+                </div>
+
+                <!-- Total Sales -->
+                <div class="stat-card card-sales">
+                    <div class="stat-info">
+                        <h3>Total Sales</h3>
+                        <div class="stat-value" id="statTotalSales">₹0.00</div>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+                    </div>
+                </div>
+
+                <!-- Total Inventory Value -->
+                <div class="stat-card card-value">
+                    <div class="stat-info">
+                        <h3>Total Value</h3>
+                        <div class="stat-value" id="statTotalValue">₹0.00</div>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SMART ACTION: LOW STOCK ALERT PANEL -->
+            <div class="content-box">
+                <div class="box-header">
+                    <div class="box-title" style="color: var(--danger-color); display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-bell fa-shake"></i>
+                        <span>Smart Low-Stock Alerts (&lt; 5 Units)</span>
+                    </div>
+                    <a href="products.html" class="btn-action btn-add" style="background-color: var(--sidebar-hover); padding: 8px 15px; font-size: 0.85rem;">
+                        View All Inventory
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table" id="lowStockTable">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Product ID</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Supplier</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lowStockTableBody">
+                            <tr class="loading-row">
+                                <td colspan="7">
+                                    <i class="fa-solid fa-spinner"></i>
+                                    <p>Analyzing stock levels...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <div class="box-header">
+                    <div class="box-title">Recent Transactions</div>
+                    <span class="small">Last inventory activity with current timestamps</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Product ID</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Updated At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTransactionsBody">
+                            <tr class="loading-row">
+                                <td colspan="5">
+                                    <i class="fa-solid fa-spinner"></i>
+                                    <p>Loading recent inventory activity...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

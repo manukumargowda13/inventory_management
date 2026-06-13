@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Bharat Smart Inventory System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-boxes-packing"></i>
+                <h2>BHARAT <span>KIRANA</span></h2>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <div class="user-details">
+                    <h4 id="userNameDisplay">Admin</h4>
+                    <span id="userRoleDisplay">Admin</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li>
+                    <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                </li>
+                <li class="active">
+                    <a href="products.html"><i class="fa-solid fa-store"></i> Products</a>
+                </li>
+                <li>
+                    <a href="#" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            
+            <!-- HEADER -->
+            <header class="main-header">
+                <div class="page-title">
+                    <h1>Product Management</h1>
+                    <p>Add, edit, delete, or search items in your inventory.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="menu-toggle" id="menuToggle" style="display: none;">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="date-badge">
+                        <i class="fa-regular fa-calendar"></i>
+                        <div class="date-time-block">
+                            <span id="currentDate">--</span>
+                            <span id="currentTime">--</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PRODUCTS BOX -->
+            <div class="content-box">
+                <div class="box-header">
+                    <div class="box-title">Inventory Ledger</div>
+                    <div class="box-controls">
+                        <!-- Search Bar -->
+                        <div class="search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" class="search-input" placeholder="Search by name, ID, category...">
+                        </div>
+                        <!-- Add Product Button -->
+                        <button class="btn-action btn-add" id="openAddModalBtn">
+                            <i class="fa-solid fa-plus"></i> Add Product
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Table -->
+                <div class="table-responsive">
+                    <table class="custom-table" id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Product ID</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Supplier</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr class="loading-row">
+                                <td colspan="8">
+                                    <i class="fa-solid fa-spinner"></i>
+                                    <p>Fetching inventory records...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- ADD / EDIT PRODUCT MODAL DIALOG -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Product</h3>
+                <button class="btn-close" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="productForm">
+                <!-- Hidden action field to distinguish Add vs Edit -->
+                <input type="hidden" id="formAction" value="ADD">
+                
+                <div class="modal-body">
+                    <!-- Row 1: Product ID (Can only input on ADD, read-only on EDIT) -->
+                    <div class="form-group">
+                        <label for="prodId">Product ID *</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="prodId" class="form-control" style="padding-left: 15px;" placeholder="e.g. KP006" required>
+                        </div>
+                        <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 4px; display: block;">Must be a unique identifier</small>
+                    </div>
+
+                    <!-- Row 2: Product Name -->
+                    <div class="form-group">
+                        <label for="prodName">Product Name *</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="prodName" class="form-control" style="padding-left: 15px;" placeholder="e.g. Fortune Mustard Oil 1L" required>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Category & Supplier -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prodCategory">Category *</label>
+                            <select id="prodCategory" class="form-control" style="padding-left: 15px; height: 50px;" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <!-- Populated dynamically from API -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodSupplier">Supplier Name *</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="prodSupplier" class="form-control" style="padding-left: 15px;" placeholder="e.g. Fortune Agency" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Quantity & Price -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prodQty">Quantity *</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="prodQty" class="form-control" style="padding-left: 15px;" placeholder="e.g. 10" min="0" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodPrice">Price (₹) *</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="prodPrice" class="form-control" style="padding-left: 15px;" placeholder="e.g. 175.00" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-action btn-secondary" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn-action btn-add" id="saveProductBtn">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
